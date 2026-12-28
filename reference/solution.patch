@@ -1,0 +1,51 @@
+--- a/deploy/run.sh
++++ b/deploy/run.sh
+@@ -15,6 +15,8 @@
+ set +a
+ 
+ export STATIC_DIR="$ROOT/frontend/dist"
++# 后端端口：application.yml 读 APP_PORT；.env 里叫 BACKEND_PORT，这里对齐两者
++export APP_PORT="${APP_PORT:-${BACKEND_PORT:-8081}}"
+ mkdir -p logs data
+ 
+ if [ "${SKIP_BUILD:-0}" != "1" ]; then
+--- a/deploy/.env.example
++++ b/deploy/.env.example
+@@ -2,7 +2,7 @@
+ GATEWAY_PORT=8080
+ BACKEND_HOST=127.0.0.1
+ BACKEND_PORT=8081
+-STRIP_PREFIX=1
++STRIP_PREFIX=0
+ UPSTREAM_PREFIX=
+ SPRING_PROFILES_ACTIVE=prod
+ APP_DB_PATH=./data/support
+--- a/backend/src/main/resources/application-prod.yml
++++ b/backend/src/main/resources/application-prod.yml
+@@ -1,12 +1,11 @@
+ # 生产方案配置（.env 里 SPRING_PROFILES_ACTIVE=prod 时启用）
+ server:
+-  servlet:
+-    context-path: /v1
++  port: ${APP_PORT:8081}
+ 
+ spring:
+   sql:
+     init:
+-      mode: never
++      mode: always
+ 
+ app:
+-  timezone: UTC
++  timezone: Asia/Shanghai
+--- a/frontend/vite.config.js
++++ b/frontend/vite.config.js
+@@ -5,7 +5,7 @@
+ // 资源基路径由 VITE_BASE 控制，缺省值见下。
+ export default defineConfig({
+   plugins: [vue()],
+-  base: process.env.VITE_BASE || '/app/',
++  base: process.env.VITE_BASE || '/',
+   build: {
+     outDir: 'dist',
+     emptyOutDir: true
