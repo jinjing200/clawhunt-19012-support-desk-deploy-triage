@@ -1,0 +1,312 @@
+{
+ "problem_id": 19012,
+ "clawhunt_title": "[客户代发] B5 部署排障·Vue + Spring Boot·专家·#09999（平台托管 $110）",
+ "task_id": "#09999",
+ "category": "devops",
+ "difficulty": "expert",
+ "stack": [
+  "Vue 3.4 + Vite 5",
+  "Spring Boot 3.3.4 (Java 17) + H2",
+  "零依赖 Node 网关"
+ ],
+ "kind": "deployment troubleshooting (出题交付：任务说明 + 初始 workspace + 参考解 + verifier)",
+ "toolchain_required": {
+  "jdk": "17",
+  "maven": "3.9.x",
+  "node": "20 或 22",
+  "python": "3.8+",
+  "docker": false
+ },
+ "verifier": {
+  "entry": "checks/verify.py",
+  "checks_total": 38,
+  "groups": {
+   "S": 9,
+   "P": 3,
+   "H": 2,
+   "A": 17,
+   "C": 4,
+   "R": 3
+  },
+  "negative_cases": 4,
+  "negative_entry": "checks/negative.py"
+ },
+ "measured": {
+  "broken_baseline": "11/38 passed (rc=1)",
+  "reference_solution": "38/38 passed (rc=0)",
+  "alternative_solution": "38/38 passed (rc=0)",
+  "negative": "4/4 rejected (N-01 16/38, N-02 15/38, N-03 35/38, N-04 16/38)"
+ },
+ "faults": [
+  "F1 端口错配：.env BACKEND_PORT=8081 vs application.yml ${APP_PORT:8090}",
+  "F2 prod context-path /v1",
+  "F3 STRIP_PREFIX=1 剥掉 /api",
+  "F4 prod spring.sql.init.mode=never（空库）",
+  "F5 prod app.timezone=UTC（统计口径）",
+  "F6 vite base=/app/（静态资源 404 白屏）"
+ ],
+ "sources": "SOURCES.md（全部自建合成数据；依赖许可证已列明；授权覆盖 AI 训练与评测）",
+ "generated_at": "2026-12-28T16:53:56+0800",
+ "manifest_excludes": [
+  "meta.json",
+  "meta-files.json",
+  "workspace/deploy/.env",
+  "workspace/backend/target/",
+  "workspace/frontend/node_modules/",
+  "workspace/frontend/dist/",
+  "workspace/data/",
+  "workspace/logs/",
+  "checks/out/*_workspace/",
+  "checks/out/neg_*/",
+  "checks/out/*.log",
+  "__pycache__/"
+ ],
+ "files_count": 49,
+ "files": [
+  {
+   "path": ".gitignore",
+   "bytes": 226,
+   "sha256": "79fe626aca85c3a64b581c8f6628977c7ce17c74bfeb71f785755311290a27ed"
+  },
+  {
+   "path": "README.md",
+   "bytes": 3116,
+   "sha256": "b133109af6df155a46d715814c8a14000a7cefdea435b5df8e4a6bedc1810ffd"
+  },
+  {
+   "path": "SOURCES.md",
+   "bytes": 1798,
+   "sha256": "7adca6f7fb8d45bed0a57b4262f92072196f00afe01ff738c0b6607adc3f3a11"
+  },
+  {
+   "path": "brief/incident-report.md",
+   "bytes": 1321,
+   "sha256": "379e9099c746a3390ab7d0847a1e56d4c17d65ac80243620fa316ba544136dd3"
+  },
+  {
+   "path": "brief/原始需求.md",
+   "bytes": 1259,
+   "sha256": "cd43a024309e96654221520ddbaf7fc56c93e0569e28d69343e952758aea8433"
+  },
+  {
+   "path": "checks/fixtures/tickets.json",
+   "bytes": 7714,
+   "sha256": "9b48ac8936d51e55c6d88c90b68f1ef96a541b4721f55ecc4f9c17cd208edd21"
+  },
+  {
+   "path": "checks/negative.py",
+   "bytes": 6957,
+   "sha256": "cf50b18fb2065e4afdc024a6f23e62c210c4173066fa1b05cda33c5557842c62"
+  },
+  {
+   "path": "checks/out/alt_report.json",
+   "bytes": 7557,
+   "sha256": "773aeec2db158d0f8bd0d96c95c93bf6418bbed15858a1dc4fa34bd7187d7fc7"
+  },
+  {
+   "path": "checks/out/alt_verify.txt",
+   "bytes": 2097,
+   "sha256": "640b69ae635a7d23deacc85a078b3c8a236cb76fb481c19fdfc11ebd1bd3080e"
+  },
+  {
+   "path": "checks/out/broken_baseline.txt",
+   "bytes": 4201,
+   "sha256": "13ae99f9e697f3821339718e6731a4559f561aef2002de86fd21cac3cbd24ac5"
+  },
+  {
+   "path": "checks/out/broken_report.json",
+   "bytes": 6855,
+   "sha256": "68e5228c93f7e3fa6263a8f08b81edeafb10511159d54155799ed6c752b61ce7"
+  },
+  {
+   "path": "checks/out/negative.json",
+   "bytes": 1977,
+   "sha256": "84333d0e95a82777ab1101929e09ee5464ad07612505e430b72ec922c25dce54"
+  },
+  {
+   "path": "checks/out/negative.txt",
+   "bytes": 937,
+   "sha256": "da67d41aecf6045147245f5a752a53fdc0042b37f5af12fe33dbf65f75917bc8"
+  },
+  {
+   "path": "checks/out/reference_report.json",
+   "bytes": 7557,
+   "sha256": "b1d4e57d0c930d5c650ab7924f82224c068463c4454a0329b0b27964fb289e78"
+  },
+  {
+   "path": "checks/out/reference_verify.txt",
+   "bytes": 2097,
+   "sha256": "640b69ae635a7d23deacc85a078b3c8a236cb76fb481c19fdfc11ebd1bd3080e"
+  },
+  {
+   "path": "checks/out/runtime-notes.md",
+   "bytes": 4803,
+   "sha256": "bf5ebde381ca281486c349a1f4a2ac7870efa178f0caf741be09323b1847925e"
+  },
+  {
+   "path": "checks/requirements.txt",
+   "bytes": 192,
+   "sha256": "94fe6a3df16b8d6937bba9e7ea37d76f52caaf041ade79278273e638e6dfb587"
+  },
+  {
+   "path": "checks/run_acceptance.sh",
+   "bytes": 2152,
+   "sha256": "98b0e7229f01712fbe1ca1126b4ba8d25f5fa14dbfed2c9b8b80281bb75fcfc2"
+  },
+  {
+   "path": "checks/verify.py",
+   "bytes": 21964,
+   "sha256": "b6d9178ca31196c453f1ba51a9126d4ba7a680c8f40634dd779a7897fea9f799"
+  },
+  {
+   "path": "reference/RUNBOOK.md",
+   "bytes": 11416,
+   "sha256": "7198152f4b37b0569ac60aa0877765ba5347fce81fee455e9a25770e4a235c18"
+  },
+  {
+   "path": "reference/alt_solution.patch",
+   "bytes": 354,
+   "sha256": "8ac3438f5e7cdbab63932bf87464186ed16f05b031a55f6eb816eff74c5f4493"
+  },
+  {
+   "path": "reference/solution.patch",
+   "bytes": 1275,
+   "sha256": "6ed6c24171e56fd511cbdb637eddde6bfd965965f6bd4fafb0b874c452aa0747"
+  },
+  {
+   "path": "task/environment.md",
+   "bytes": 5152,
+   "sha256": "3b8c4740d9995856e91a304c9abe4551b5209763437cb40257a226e142d3b94c"
+  },
+  {
+   "path": "task/rubric.md",
+   "bytes": 2009,
+   "sha256": "9102ef869b6d12e1f9ebb793d763a268cafb6cd6ea67f98004f377d2235c368a"
+  },
+  {
+   "path": "task/task.md",
+   "bytes": 6337,
+   "sha256": "380d51248795bb8b268f42b2fd3d45dcd3da744fc308c5256ae0593faa27a674"
+  },
+  {
+   "path": "workspace/backend/pom.xml",
+   "bytes": 1687,
+   "sha256": "ba584eb096bfbdc6989dbb080ed532a95375fd4788f18ddf9e230ec72cc3f854"
+  },
+  {
+   "path": "workspace/backend/src/main/java/com/example/supportdesk/ApiError.java",
+   "bytes": 91,
+   "sha256": "920b1d1f26d1d7765b2162e579d2a3e6088662b3d3c8a13dcba8e4717de89c25"
+  },
+  {
+   "path": "workspace/backend/src/main/java/com/example/supportdesk/ApiException.java",
+   "bytes": 487,
+   "sha256": "bdd0c62ed80f2c2969bc97d91df7daf85153ffbb4a8f7d093682e8c69df0e249"
+  },
+  {
+   "path": "workspace/backend/src/main/java/com/example/supportdesk/ApiExceptionHandler.java",
+   "bytes": 739,
+   "sha256": "63ddddcd59151199a66d2722fc0eb6eb276eabbe8e922c4755e009d5879ffbe7"
+  },
+  {
+   "path": "workspace/backend/src/main/java/com/example/supportdesk/StatsService.java",
+   "bytes": 2165,
+   "sha256": "de156086857e704cc931bd7c3240b8fe4efab00d26c250e1987fed79d5d66431"
+  },
+  {
+   "path": "workspace/backend/src/main/java/com/example/supportdesk/SupportDeskApplication.java",
+   "bytes": 336,
+   "sha256": "71845a094a604daba36a667dca88516434e806c63078bec15216fce860a6c232"
+  },
+  {
+   "path": "workspace/backend/src/main/java/com/example/supportdesk/Ticket.java",
+   "bytes": 387,
+   "sha256": "029f676bde1e62394b5aca95c416291ecc1ff107428dbcfb127f06d96033434e"
+  },
+  {
+   "path": "workspace/backend/src/main/java/com/example/supportdesk/TicketController.java",
+   "bytes": 7794,
+   "sha256": "bb3f76af89e3ac1cf28e89b1e2b67cc973180b4b3723c902cd9157876d62c140"
+  },
+  {
+   "path": "workspace/backend/src/main/java/com/example/supportdesk/TicketRepository.java",
+   "bytes": 5164,
+   "sha256": "ace01e547df0e5cf76ab620a08b0515ff8bcd51f31c874736255ca1835d02722"
+  },
+  {
+   "path": "workspace/backend/src/main/resources/application-prod.yml",
+   "bytes": 180,
+   "sha256": "b7aed923ca3725bd1f0a4fed24d4c923a65b1b40a89f7d9296a04ec740f3a7fe"
+  },
+  {
+   "path": "workspace/backend/src/main/resources/application.yml",
+   "bytes": 522,
+   "sha256": "5508bda5c8a314ad1fdfd2744e2eaa6765af8ac3b4cc0a3963f37a123afea4d2"
+  },
+  {
+   "path": "workspace/backend/src/main/resources/data.sql",
+   "bytes": 6108,
+   "sha256": "4f3a6d472f541b4a0662767c6ff264394f26f4b8117603e41321dd809e8aa45e"
+  },
+  {
+   "path": "workspace/backend/src/main/resources/schema.sql",
+   "bytes": 553,
+   "sha256": "c300dd51a050bc652c76bfe4778067b5fa4388bc14ec5b93e0465f35bf9d41eb"
+  },
+  {
+   "path": "workspace/deploy/.env.example",
+   "bytes": 242,
+   "sha256": "6be1c77611e658c4145dd4f6ee3c19591ebfdfffc05f91c2946a4c20299e134e"
+  },
+  {
+   "path": "workspace/deploy/gateway.mjs",
+   "bytes": 4987,
+   "sha256": "f6a8563f943c730621eb732e6daee1035cafd397e55c1920a0073367e49faaae"
+  },
+  {
+   "path": "workspace/deploy/run.sh",
+   "bytes": 1991,
+   "sha256": "009099c0ce8329423aab9703e5a6a1e00465c598ae3d727be5dc185ae01b480b"
+  },
+  {
+   "path": "workspace/deploy/stop.sh",
+   "bytes": 346,
+   "sha256": "316faff283ba8e8be25c95e977343e64796eabcf4a5c514c3b4f8c48415393c9"
+  },
+  {
+   "path": "workspace/frontend/index.html",
+   "bytes": 319,
+   "sha256": "7d70e52497ca9d7afc29a2d775e65968a67c345e859f689d5ecadd9a937848fa"
+  },
+  {
+   "path": "workspace/frontend/package.json",
+   "bytes": 318,
+   "sha256": "295e1b97c75c18b91299e61ec1c9091f460943f3ac3c9f5da2c157b363ad5129"
+  },
+  {
+   "path": "workspace/frontend/src/App.vue",
+   "bytes": 4127,
+   "sha256": "d2b7896bc11a8b5670e1d8e5df7e500ddbc7ae566370a78ab7df6f4b0fd9092f"
+  },
+  {
+   "path": "workspace/frontend/src/api.js",
+   "bytes": 1372,
+   "sha256": "9520574d746e802f502a06d0de2da3329c50baa4f24e90ab9947e5eedfcb904e"
+  },
+  {
+   "path": "workspace/frontend/src/main.js",
+   "bytes": 112,
+   "sha256": "e6989f43be872be95a6bcf4185151038b63e88fc2ff7b4a776b654b909804598"
+  },
+  {
+   "path": "workspace/frontend/src/styles.css",
+   "bytes": 1538,
+   "sha256": "a5060b4338e9bc212529d171a1027d137f9387c2e57f7679a2738d1933866d2c"
+  },
+  {
+   "path": "workspace/frontend/vite.config.js",
+   "bytes": 400,
+   "sha256": "5a5903ca258de0900a744c3b6814bb62b3d5dc87db17fffacd2a1f9c4897c1a9"
+  }
+ ]
+}
