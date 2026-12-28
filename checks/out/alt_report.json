@@ -1,0 +1,235 @@
+{
+ "base_url": "http://127.0.0.1:8080",
+ "passed": 38,
+ "total": 38,
+ "results": [
+  {
+   "id": "S-01",
+   "title": "存在 deploy/run.sh",
+   "ok": true,
+   "detail": "./checks/out/alt_workspace/deploy/run.sh"
+  },
+  {
+   "id": "S-02",
+   "title": "存在 deploy/gateway.mjs",
+   "ok": true,
+   "detail": "./checks/out/alt_workspace/deploy/gateway.mjs"
+  },
+  {
+   "id": "S-03",
+   "title": "存在 backend/pom.xml",
+   "ok": true,
+   "detail": "./checks/out/alt_workspace/backend/pom.xml"
+  },
+  {
+   "id": "S-04",
+   "title": "存在 backend/src/main/resources/application.yml",
+   "ok": true,
+   "detail": "./checks/out/alt_workspace/backend/src/main/resources/application.yml"
+  },
+  {
+   "id": "S-05",
+   "title": "存在 backend/src/main/resources/application-prod.yml",
+   "ok": true,
+   "detail": "./checks/out/alt_workspace/backend/src/main/resources/application-prod.yml"
+  },
+  {
+   "id": "S-06",
+   "title": "存在 backend/src/main/resources/data.sql",
+   "ok": true,
+   "detail": "./checks/out/alt_workspace/backend/src/main/resources/data.sql"
+  },
+  {
+   "id": "S-07",
+   "title": "存在 frontend/package.json",
+   "ok": true,
+   "detail": "./checks/out/alt_workspace/frontend/package.json"
+  },
+  {
+   "id": "S-08",
+   "title": "存在 frontend/vite.config.js",
+   "ok": true,
+   "detail": "./checks/out/alt_workspace/frontend/vite.config.js"
+  },
+  {
+   "id": "S-09",
+   "title": "存在 frontend/src/App.vue",
+   "ok": true,
+   "detail": "./checks/out/alt_workspace/frontend/src/App.vue"
+  },
+  {
+   "id": "P-01",
+   "title": "GET / 返回 200 HTML 且含 #app",
+   "ok": true,
+   "detail": "status=200 ct=text/html; charset=utf-8"
+  },
+  {
+   "id": "P-02",
+   "title": "index.html 引用的静态资源全部 200 且 MIME 正确",
+   "ok": true,
+   "detail": "assets=['/assets/index-DRLHnTpX.js', '/assets/index-CKivjyo8.css'] bad=[]"
+  },
+  {
+   "id": "P-03",
+   "title": "前端 bundle 走同源 /api 路径，未写死后端端口",
+   "ok": true,
+   "detail": "len=61614 has_api=True"
+  },
+  {
+   "id": "H-01",
+   "title": "网关 /health 200 且 status=UP",
+   "ok": true,
+   "detail": "200 {'status': 'UP', 'backend': 'UP'}"
+  },
+  {
+   "id": "H-02",
+   "title": "后端 /api/health 200 且 tickets=24",
+   "ok": true,
+   "detail": "200 {'status': 'UP', 'db': 'UP', 'tickets': 24}"
+  },
+  {
+   "id": "A-01",
+   "title": "默认列表 total=24、首页 10 条且按到期升序",
+   "ok": true,
+   "detail": "200 total=24 ids=[1010, 1020, 1007, 1004, 1008, 1019, 1013, 1001, 1009, 1005]"
+  },
+  {
+   "id": "A-02",
+   "title": "size=50 返回全部 24 条、到期升序",
+   "ok": true,
+   "detail": "200 ids=[1010, 1020, 1007, 1004, 1008, 1019, 1013, 1001, 1009, 1005, 1021, 1022, 1002, 1011, 1016, 1012, 1015, 1018, 1006, 1014, 1003, 1017, 1024, 1023]"
+  },
+  {
+   "id": "A-03",
+   "title": "status=open 过滤",
+   "ok": true,
+   "detail": "200 total=13"
+  },
+  {
+   "id": "A-04",
+   "title": "priority=urgent 过滤",
+   "ok": true,
+   "detail": "200 ids=[1001, 1008, 1011, 1013, 1019]"
+  },
+  {
+   "id": "A-05",
+   "title": "status+priority 组合过滤",
+   "ok": true,
+   "detail": "200 ids=[1001, 1008, 1011, 1019]"
+  },
+  {
+   "id": "A-06",
+   "title": "q 关键字（中文）过滤",
+   "ok": true,
+   "detail": "200 ids=[1001, 1007]"
+  },
+  {
+   "id": "A-07",
+   "title": "分页 page=2&size=5",
+   "ok": true,
+   "detail": "200 ids=[1019, 1013, 1001, 1009, 1005]"
+  },
+  {
+   "id": "A-08",
+   "title": "sort=dueAt,desc 首条",
+   "ok": true,
+   "detail": "200 ids=[1023]"
+  },
+  {
+   "id": "A-09",
+   "title": "sort=priority,desc（urgent→low，同级按 id 升序）",
+   "ok": true,
+   "detail": "200 got=[1001, 1008, 1011, 1013, 1019, 1002, 1004, 1007, 1009, 1015]"
+  },
+  {
+   "id": "A-10",
+   "title": "非法 sort 字段 → 400 INVALID_SORT",
+   "ok": true,
+   "detail": "400 {'error': 'INVALID_SORT', 'message': 'Unsupported sort field: bogus'}"
+  },
+  {
+   "id": "A-11",
+   "title": "GET /api/tickets/1003 字段与地面真值一致",
+   "ok": true,
+   "detail": "200 {\"id\": 1003, \"subject\": \"发票抬头开错了\", \"customer\": \"刘洋\", \"channel\": \"email\", \"priority\": \"normal\", \"status\": \"pending\", \"assignee\": \"李娜\", \"createdAt\": \"2026-12-25T15:05:00+08:00\", \"dueAt\": \"2026-12-30T09:00:00+08:00\", \"updatedAt\": \"2026-12-25T15:05:00+08:00\"}"
+  },
+  {
+   "id": "A-12",
+   "title": "不存在的工单 → 404 NOT_FOUND",
+   "ok": true,
+   "detail": "404 {'error': 'NOT_FOUND', 'message': 'Ticket not found: 99999'}"
+  },
+  {
+   "id": "A-13",
+   "title": "PATCH 合法流转 1002: open→pending→open（其余字段不变）",
+   "ok": true,
+   "detail": "200 pending / 200 open same=True"
+  },
+  {
+   "id": "A-14",
+   "title": "closed 不可再流转 → 409 INVALID_TRANSITION",
+   "ok": true,
+   "detail": "409 {'error': 'INVALID_TRANSITION', 'message': 'Cannot move from closed to open'}"
+  },
+  {
+   "id": "A-15",
+   "title": "非法目标状态 → 400 INVALID_STATUS",
+   "ok": true,
+   "detail": "400 {'error': 'INVALID_STATUS', 'message': 'Unsupported status: critical'}"
+  },
+  {
+   "id": "A-16",
+   "title": "PATCH 不存在的工单 → 404 NOT_FOUND",
+   "ok": true,
+   "detail": "404 {'error': 'NOT_FOUND', 'message': 'Ticket not found: 99999'}"
+  },
+  {
+   "id": "A-17",
+   "title": "未匹配的 /api 路径 → 404 且为 JSON",
+   "ok": true,
+   "detail": "404 {'timestamp': '2026-12-28T08:53:07.518+00:00', 'status': 404, 'error': 'Not Found', 'path': '/api/nope'} ct=application/json"
+  },
+  {
+   "id": "C-01",
+   "title": "stats/summary?date=2026-12-29 与独立推算完全一致",
+   "ok": true,
+   "detail": "200 got={\"date\": \"2026-12-29\", \"timezone\": \"Asia/Shanghai\", \"total\": 24, \"byStatus\": {\"open\": 13, \"pending\": 5, \"resolved\": 4, \"closed\": 2}, \"byPriority\": {\"urgent\": 5, \"high\": 7, \"normal\": 7, \"low\": 5}, \"dueToday\": 15, \"overdue\": 13} exp={\"date\": \"2026-12-29\", \"timezone\": \"Asia/Shanghai\", \"total\": 24, \"byStatus\": {\"open\": 13, \"pending\": 5, \"resolved\": 4, \"closed\": 2}, \"byPriority\": {\"urgent\": 5, "
+  },
+  {
+   "id": "C-02",
+   "title": "stats/summary?date=2026-12-30 与独立推算完全一致",
+   "ok": true,
+   "detail": "200 got={\"date\": \"2026-12-30\", \"timezone\": \"Asia/Shanghai\", \"total\": 24, \"byStatus\": {\"open\": 13, \"pending\": 5, \"resolved\": 4, \"closed\": 2}, \"byPriority\": {\"urgent\": 5, \"high\": 7, \"normal\": 7, \"low\": 5}, \"dueToday\": 4, \"overdue\": 17} exp={\"date\": \"2026-12-30\", \"timezone\": \"Asia/Shanghai\", \"total\": 24, \"byStatus\": {\"open\": 13, \"pending\": 5, \"resolved\": 4, \"closed\": 2}, \"byPriority\": {\"urgent\": 5, \""
+  },
+  {
+   "id": "C-03",
+   "title": "export.csv?status=open 逐字一致且为 UTF-8 CSV",
+   "ok": true,
+   "detail": "200 ct=text/csv;charset=UTF-8 len=1226/1226"
+  },
+  {
+   "id": "C-04",
+   "title": "不带 date 时默认今天且时区为 Asia/Shanghai",
+   "ok": true,
+   "detail": "200 {\"date\": \"2026-12-28\", \"timezone\": \"Asia/Shanghai\", \"total\": 24, \"byStatus\": {\"open\": 13, \"pending\": 5, \"resolved\": 4, \"closed\": 2}, \"byPriority\": {\"urgent\": 5, \"high\": 7, \"normal\": 7, \"low\": 5}, \"due"
+  },
+  {
+   "id": "R-01",
+   "title": "连续 3 次列表请求结果一致",
+   "ok": true,
+   "detail": "distinct=1"
+  },
+  {
+   "id": "R-02",
+   "title": "接口调用后首页仍 200",
+   "ok": true,
+   "detail": "status=200"
+  },
+  {
+   "id": "R-03",
+   "title": "/health 连续 2 次稳定 200",
+   "ok": true,
+   "detail": "[200, 200]"
+  }
+ ]
+}
