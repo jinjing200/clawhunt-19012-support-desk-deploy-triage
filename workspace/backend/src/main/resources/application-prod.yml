@@ -1,0 +1,12 @@
+# 生产方案配置（.env 里 SPRING_PROFILES_ACTIVE=prod 时启用）
+server:
+  servlet:
+    context-path: /v1
+
+spring:
+  sql:
+    init:
+      mode: never
+
+app:
+  timezone: UTC
