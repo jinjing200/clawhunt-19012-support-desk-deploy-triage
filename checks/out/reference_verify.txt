@@ -1,0 +1,41 @@
+[verify] 已在后台执行 deploy/run.sh，日志 ./checks/out/stack.log
+PASS S-01   存在 deploy/run.sh
+PASS S-02   存在 deploy/gateway.mjs
+PASS S-03   存在 backend/pom.xml
+PASS S-04   存在 backend/src/main/resources/application.yml
+PASS S-05   存在 backend/src/main/resources/application-prod.yml
+PASS S-06   存在 backend/src/main/resources/data.sql
+PASS S-07   存在 frontend/package.json
+PASS S-08   存在 frontend/vite.config.js
+PASS S-09   存在 frontend/src/App.vue
+PASS P-01   GET / 返回 200 HTML 且含 #app
+PASS P-02   index.html 引用的静态资源全部 200 且 MIME 正确
+PASS P-03   前端 bundle 走同源 /api 路径，未写死后端端口
+PASS H-01   网关 /health 200 且 status=UP
+PASS H-02   后端 /api/health 200 且 tickets=24
+PASS A-01   默认列表 total=24、首页 10 条且按到期升序
+PASS A-02   size=50 返回全部 24 条、到期升序
+PASS A-03   status=open 过滤
+PASS A-04   priority=urgent 过滤
+PASS A-05   status+priority 组合过滤
+PASS A-06   q 关键字（中文）过滤
+PASS A-07   分页 page=2&size=5
+PASS A-08   sort=dueAt,desc 首条
+PASS A-09   sort=priority,desc（urgent→low，同级按 id 升序）
+PASS A-10   非法 sort 字段 → 400 INVALID_SORT
+PASS A-11   GET /api/tickets/1003 字段与地面真值一致
+PASS A-12   不存在的工单 → 404 NOT_FOUND
+PASS A-13   PATCH 合法流转 1002: open→pending→open（其余字段不变）
+PASS A-14   closed 不可再流转 → 409 INVALID_TRANSITION
+PASS A-15   非法目标状态 → 400 INVALID_STATUS
+PASS A-16   PATCH 不存在的工单 → 404 NOT_FOUND
+PASS A-17   未匹配的 /api 路径 → 404 且为 JSON
+PASS C-01   stats/summary?date=2026-12-29 与独立推算完全一致
+PASS C-02   stats/summary?date=2026-12-30 与独立推算完全一致
+PASS C-03   export.csv?status=open 逐字一致且为 UTF-8 CSV
+PASS C-04   不带 date 时默认今天且时区为 Asia/Shanghai
+PASS R-01   连续 3 次列表请求结果一致
+PASS R-02   接口调用后首页仍 200
+PASS R-03   /health 连续 2 次稳定 200
+SUMMARY 38/38 passed
+rc=0 (期望 0)
