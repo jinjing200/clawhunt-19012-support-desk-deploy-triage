@@ -1,0 +1,12 @@
+workspace/backend/target/
+workspace/frontend/node_modules/
+workspace/frontend/dist/
+workspace/data/
+workspace/logs/
+workspace/deploy/.env
+checks/out/*_workspace/
+checks/out/neg_*/
+checks/out/*.log
+__pycache__/
+*.pyc
+.DS_Store
