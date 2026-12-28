@@ -1,0 +1,42 @@
+[verify] 已在后台执行 deploy/run.sh，日志 ./checks/out/stack.log
+[verify] 栈未就绪（等待上限 300s，run.sh 已退出或超时）；见 ./checks/out/stack.log 与 ./checks/out/broken_workspace/logs/
+PASS S-01   存在 deploy/run.sh
+PASS S-02   存在 deploy/gateway.mjs
+PASS S-03   存在 backend/pom.xml
+PASS S-04   存在 backend/src/main/resources/application.yml
+PASS S-05   存在 backend/src/main/resources/application-prod.yml
+PASS S-06   存在 backend/src/main/resources/data.sql
+PASS S-07   存在 frontend/package.json
+PASS S-08   存在 frontend/vite.config.js
+PASS S-09   存在 frontend/src/App.vue
+PASS P-01   GET / 返回 200 HTML 且含 #app
+FAIL P-02   index.html 引用的静态资源全部 200 且 MIME 正确  <- assets=['/app/assets/index-DRLHnTpX.js', '/app/assets/index-CKivjyo8.css'] bad=[('/app/assets/index-DRLHnTpX.js', 404, 'text/plain; charset=utf-8'), ('/app/assets/index-CKivjyo8.css', 404, 'text/plain; charset=utf-8')]
+FAIL P-03   前端 bundle 走同源 /api 路径，未写死后端端口  <- len=40 has_api=False
+FAIL H-01   网关 /health 200 且 status=UP  <- 503 {'status': 'DOWN', 'backend': 'DOWN'}
+FAIL H-02   后端 /api/health 200 且 tickets=24  <- 502 {'error': 'BAD_GATEWAY', 'message': 'backend unreachable: ECONNREFUSED'}
+FAIL A-01   默认列表 total=24、首页 10 条且按到期升序  <- 502 total=None ids=[]
+FAIL A-02   size=50 返回全部 24 条、到期升序  <- 502 ids=[]
+FAIL A-03   status=open 过滤  <- 502 total=None
+FAIL A-04   priority=urgent 过滤  <- 502 ids=[]
+FAIL A-05   status+priority 组合过滤  <- 502 ids=[]
+FAIL A-06   q 关键字（中文）过滤  <- 502 ids=[]
+FAIL A-07   分页 page=2&size=5  <- 502 ids=[]
+FAIL A-08   sort=dueAt,desc 首条  <- 502 ids=[]
+FAIL A-09   sort=priority,desc（urgent→low，同级按 id 升序）  <- 502 got=[]
+FAIL A-10   非法 sort 字段 → 400 INVALID_SORT  <- 502 {'error': 'BAD_GATEWAY', 'message': 'backend unreachable: ECONNREFUSED'}
+FAIL A-11   GET /api/tickets/1003 字段与地面真值一致  <- 502 {"error": "BAD_GATEWAY", "message": "backend unreachable: ECONNREFUSED"}
+FAIL A-12   不存在的工单 → 404 NOT_FOUND  <- 502 {'error': 'BAD_GATEWAY', 'message': 'backend unreachable: ECONNREFUSED'}
+FAIL A-13   PATCH 合法流转 1002: open→pending→open（其余字段不变）  <- 502 None / 502 None same=False
+FAIL A-14   closed 不可再流转 → 409 INVALID_TRANSITION  <- 502 {'error': 'BAD_GATEWAY', 'message': 'backend unreachable: ECONNREFUSED'}
+FAIL A-15   非法目标状态 → 400 INVALID_STATUS  <- 502 {'error': 'BAD_GATEWAY', 'message': 'backend unreachable: ECONNREFUSED'}
+FAIL A-16   PATCH 不存在的工单 → 404 NOT_FOUND  <- 502 {'error': 'BAD_GATEWAY', 'message': 'backend unreachable: ECONNREFUSED'}
+FAIL A-17   未匹配的 /api 路径 → 404 且为 JSON  <- 502 {'error': 'BAD_GATEWAY', 'message': 'backend unreachable: ECONNREFUSED'} ct=application/json; charset=utf-8
+FAIL C-01   stats/summary?date=2026-12-29 与独立推算完全一致  <- 502 got={"error": "BAD_GATEWAY", "message": "backend unreachable: ECONNREFUSED"} exp={"date": "2026-12-29", "timezone": "Asia/Shanghai", "total": 24, "byStatus": {"open": 13, "pending": 5, "resolved": 4, "closed": 2}, "byPriority": {"urgent": 5, "high": 7, "normal": 7, "low": 5}, "dueToday": 15, "overdue": 13}
+FAIL C-02   stats/summary?date=2026-12-30 与独立推算完全一致  <- 502 got={"error": "BAD_GATEWAY", "message": "backend unreachable: ECONNREFUSED"} exp={"date": "2026-12-30", "timezone": "Asia/Shanghai", "total": 24, "byStatus": {"open": 13, "pending": 5, "resolved": 4, "closed": 2}, "byPriority": {"urgent": 5, "high": 7, "normal": 7, "low": 5}, "dueToday": 4, "overdue": 17}
+FAIL C-03   export.csv?status=open 逐字一致且为 UTF-8 CSV  <- 502 ct=application/json; charset=utf-8 len=69/1226
+FAIL C-04   不带 date 时默认今天且时区为 Asia/Shanghai  <- 502 {"error": "BAD_GATEWAY", "message": "backend unreachable: ECONNREFUSED"}
+FAIL R-01   连续 3 次列表请求结果一致  <- distinct=1
+PASS R-02   接口调用后首页仍 200
+FAIL R-03   /health 连续 2 次稳定 200  <- [503, 503]
+SUMMARY 11/38 passed
+rc=1 (期望 != 0)
