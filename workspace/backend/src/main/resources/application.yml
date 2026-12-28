@@ -1,0 +1,27 @@
+server:
+  port: ${APP_PORT:8090}
+
+spring:
+  application:
+    name: support-desk
+  datasource:
+    url: jdbc:h2:file:${APP_DB_PATH:./data/support};AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+  jackson:
+    default-property-inclusion: always
+
+app:
+  timezone: ${APP_TIMEZONE:UTC}
+  page-size-default: 10
+  page-size-max: 50
+
+logging:
+  level:
+    root: INFO
